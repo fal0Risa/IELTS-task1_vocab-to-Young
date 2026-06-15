@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Task 1 — Graph Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --surface: #edeae0;
+  --card: #faf8f3;
+  --border: #d8d2c4;
+  --ink: #1a1814;
+  --ink2: #4a4640;
+  --ink3: #8a8480;
+
+  --c1: #c8440c;
+  --c2: #2a6e4a;
+  --c3: #1a4a7a;
+  --c4: #6b3fa0;
+  --c5: #b8860b;
+  --c6: #2e7d8a;
+  --c7: #8b2252;
+
+  --c1l: rgba(200,68,12,0.1);
+  --c2l: rgba(42,110,74,0.1);
+  --c3l: rgba(26,74,122,0.1);
+  --c4l: rgba(107,63,160,0.1);
+  --c5l: rgba(184,134,11,0.1);
+  --c6l: rgba(46,125,138,0.1);
+  --c7l: rgba(139,34,82,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.hero {
+  background: var(--ink);
+  color: #f5f2eb;
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.02) 40px,
+    rgba(255,255,255,0.02) 41px
+  );
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9a9060;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 7vw, 80px);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.hero-title em { font-style: italic; color: #c8b878; }
+.hero-sub {
+  font-size: 16px;
+  color: #a09880;
+  font-weight: 300;
+  max-width: 560px;
+}
+.hero-nums {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.hero-num { text-align: left; }
+.hero-num .n {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  color: #c8b878;
+}
+.hero-num .l { font-size: 12px; color: #706858; margin-top: 2px; }
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 0;
+  min-width: max-content;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #706858;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-link:hover { color: #f5f2eb; }
+.nav-link .chip {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+.section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.section.visible { opacity: 1; transform: translateY(0); }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.section-desc { color: var(--ink3); font-size: 15px; margin-bottom: 40px; }
+
+.graph-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 48px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.graph-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.graph-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 64px;
+  line-height: 1;
+  padding: 24px 28px;
+  border-right: 1px solid var(--border);
+  color: var(--border);
+  user-select: none;
+  align-self: center;
+}
+.graph-title-block {
+  padding: 22px 28px;
+  align-self: center;
+}
+.graph-en {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.graph-ja { font-size: 13px; color: var(--ink3); font-weight: 300; }
+.graph-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.graph-body { padding: 28px; }
+
+.graph-cols {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+@media (max-width: 700px) { .graph-cols { grid-template-columns: 1fr; } }
+
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+.chart-wrap svg { max-width: 100%; }
+
+.what-box { margin-bottom: 20px; }
+.what-box h3 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  margin-bottom: 8px;
+}
+.what-box p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+.vocab-section { margin-top: 24px; }
+.vocab-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vocab-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.vocab-en {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.vocab-ja {
+  font-size: 11px;
+  color: var(--ink3);
+}
+.vocab-syn {
+  font-size: 11px;
+  color: var(--ink2);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.phrase-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.phrase-card {
+  background: var(--bg);
+  border-left: 3px solid;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.phrase-card .en { color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+.phrase-card .ja { color: var(--ink3); font-size: 12px; }
+
+.syn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.syn-table th {
+  background: var(--surface);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--border);
+}
+.syn-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(216,210,196,0.5);
+  vertical-align: top;
+}
+.syn-table tr:last-child td { border-bottom: none; }
+.syn-table .word { font-family: 'DM Mono', monospace; font-weight: 500; }
+.syn-table .syns { color: var(--ink2); }
+.syn-table .meaning { color: var(--ink3); font-size: 12px; }
+
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+.univ-section { background: var(--ink); border-radius: 16px; padding: 40px; color: #f5f2eb; margin-bottom: 48px; }
+.univ-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: #c8b878;
+  margin-bottom: 6px;
+}
+.univ-sub { font-size: 14px; color: #706858; margin-bottom: 28px; }
+
+.univ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.univ-cat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 18px 20px; }
+.univ-cat-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c8b878;
+  margin-bottom: 12px;
+}
+
+.univ-word {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 13px;
+  gap: 8px;
+}
+.univ-word:last-child { border-bottom: none; }
+.univ-word .uw { font-family: 'DM Mono', monospace; color: #e0d8c8; }
+.univ-word .uj { color: #706858; font-size: 11px; text-align: right; flex-shrink: 0; }
+
+.pattern-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.pattern-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  margin-bottom: 16px;
+}
+.pattern-item {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pattern-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.pattern-item .template {
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+  color: var(--ink2);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+.pattern-item .template .fill { color: var(--c1); font-weight: 500; }
+.pattern-item .example {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 0 4px;
+  font-style: italic;
+}
+.pattern-item .tr { font-size: 11px; color: var(--ink3); padding: 0 4px; margin-top: 2px; }
+
+.tip {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  align-items: flex-start;
+}
+.tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.tip.warn { background: rgba(184,134,11,0.1); border: 1px solid rgba(184,134,11,0.2); }
+.tip.good { background: rgba(42,110,74,0.1); border: 1px solid rgba(42,110,74,0.2); }
+.tip.info { background: rgba(26,74,122,0.1); border: 1px solid rgba(26,74,122,0.2); }
+
+footer {
+  background: var(--ink);
+  color: #504840;
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 12px;
+}
+.back-top {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid #302820;
+  border-radius: 100px;
+  color: #706858;
+  text-decoration: none;
+  font-size: 12px;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+.back-top:hover { border-color: #706858; color: #c8b878; }
+
+.c1 { color: var(--c1); } .c2 { color: var(--c2); } .c3 { color: var(--c3); }
+.c4 { color: var(--c4); } .c5 { color: var(--c5); } .c6 { color: var(--c6); } .c7 { color: var(--c7); }
+.bg1 { background: var(--c1l); border-color: rgba(200,68,12,0.3); }
+.bg2 { background: var(--c2l); border-color: rgba(42,110,74,0.3); }
+.bg3 { background: var(--c3l); border-color: rgba(26,74,122,0.3); }
+.bg4 { background: var(--c4l); border-color: rgba(107,63,160,0.3); }
+.bg5 { background: var(--c5l); border-color: rgba(184,134,11,0.3); }
+.bg6 { background: var(--c6l); border-color: rgba(46,125,138,0.3); }
+.bg7 { background: var(--c7l); border-color: rgba(139,34,82,0.3); }
+
+.graph-tag.bg1 { color: var(--c1); }
+.graph-tag.bg2 { color: var(--c2); }
+.graph-tag.bg3 { color: var(--c3); }
+.graph-tag.bg4 { color: var(--c4); }
+.graph-tag.bg5 { color: var(--c5); }
+.graph-tag.bg6 { color: var(--c6); }
+.graph-tag.bg7 { color: var(--c7); }
+
+.phrase-card.c1b { border-left-color: var(--c1); }
+.phrase-card.c2b { border-left-color: var(--c2); }
+.phrase-card.c3b { border-left-color: var(--c3); }
+.phrase-card.c4b { border-left-color: var(--c4); }
+.phrase-card.c5b { border-left-color: var(--c5); }
+.phrase-card.c6b { border-left-color: var(--c6); }
+.phrase-card.c7b { border-left-color: var(--c7); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-label">IELTS Academic Writing — Task 1</p>
+    <h1 class="hero-title">7 Graph Types<br><em>&amp; Essential Vocabulary</em></h1>
+    <p class="hero-sub">그래프 7종류의 형태·읽는 법·유용한 어휘와 표현을 총망라한 레퍼런스</p>
+    <div class="hero-nums">
+      <div class="hero-num"><div class="n">7</div><div class="l">Graph Types</div></div>
+      <div class="hero-num"><div class="n">200+</div><div class="l">Vocabulary Items</div></div>
+      <div class="hero-num"><div class="n">50+</div><div class="l">Useful Phrases</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#line" class="nav-link"><span class="chip" style="background:var(--c1)"></span>Line Chart</a>
+    <a href="#bar" class="nav-link"><span class="chip" style="background:var(--c2)"></span>Bar Chart</a>
+    <a href="#pie" class="nav-link"><span class="chip" style="background:var(--c3)"></span>Pie Chart</a>
+    <a href="#table" class="nav-link"><span class="chip" style="background:var(--c4)"></span>Table</a>
+    <a href="#process" class="nav-link"><span class="chip" style="background:var(--c5)"></span>Process</a>
+    <a href="#map" class="nav-link"><span class="chip" style="background:var(--c6)"></span>Map</a>
+    <a href="#mixed" class="nav-link"><span class="chip" style="background:var(--c7)"></span>Mixed</a>
+    <a href="#universal" class="nav-link"><span class="chip" style="background:#c8b878"></span>Universal Vocab</a>
+    <a href="#patterns" class="nav-link"><span class="chip" style="background:#909090"></span>Sentence Patterns</a>
+  </div>
+</nav>
+
+<main>
+<div class="container">
+
+<!-- 1. LINE CHART -->
+<section class="section" id="line">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c1">01</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Line Chart / Line Graph</div>
+        <div class="graph-ja">꺾은선 그래프 — 시간 경과에 따른 변화를 나타냄</div>
+        <span class="graph-tag bg1">시계열 데이터 / 변화·추이</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 220 140" width="220" height="140" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="10" x2="30" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="30" y1="110" x2="210" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="30" y1="85" x2="210" y2="85" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="30" y1="60" x2="210" y2="60" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="30" y1="35" x2="210" y2="35" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <text x="30" y="122" font-size="8" fill="#8a8480" text-anchor="middle">2000</text>
+            <text x="75" y="122" font-size="8" fill="#8a8480" text-anchor="middle">2005</text>
+            <text x="120" y="122" font-size="8" fill="#8a8480" text-anchor="middle">2010</text>
+            <text x="165" y="122" font-size="8" fill="#8a8480" text-anchor="middle">2015</text>
+            <text x="210" y="122" font-size="8" fill="#8a8480" text-anchor="middle">2020</text>
+            <text x="26" y="113" font-size="7" fill="#8a8480" text-anchor="end">0</text>
+            <text x="26" y="88" font-size="7" fill="#8a8480" text-anchor="end">25</text>
+            <text x="26" y="63" font-size="7" fill="#8a8480" text-anchor="end">50</text>
+            <text x="26" y="38" font-size="7" fill="#8a8480" text-anchor="end">75</text>
+            <polyline points="30,95 75,80 120,62 165,40 210,28" fill="none" stroke="#c8440c" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="30" cy="95" r="3" fill="#c8440c"/>
+            <circle cx="75" cy="80" r="3" fill="#c8440c"/>
+            <circle cx="120" cy="62" r="3" fill="#c8440c"/>
+            <circle cx="165" cy="40" r="3" fill="#c8440c"/>
+            <circle cx="210" cy="28" r="3" fill="#c8440c"/>
+            <polyline points="30,75 75,65 120,78 165,58 210,70" fill="none" stroke="#2a6e4a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4,2"/>
+            <circle cx="30" cy="75" r="3" fill="#2a6e4a"/>
+            <circle cx="75" cy="65" r="3" fill="#2a6e4a"/>
+            <circle cx="120" cy="78" r="3" fill="#2a6e4a"/>
+            <circle cx="165" cy="58" r="3" fill="#2a6e4a"/>
+            <circle cx="210" cy="70" r="3" fill="#2a6e4a"/>
+            <line x1="34" y1="16" x2="50" y2="16" stroke="#c8440c" stroke-width="2"/>
+            <text x="53" y="19" font-size="7" fill="#4a4640">Series A</text>
+            <line x1="34" y1="26" x2="50" y2="26" stroke="#2a6e4a" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="53" y="29" font-size="7" fill="#4a4640">Series B</text>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>가로축에 시간(연·월·일), 세로축에 수치를 두고 데이터 점을 선으로 이은 그래프. <strong>시간의 흐름에 따른 변화·추이</strong>를 나타내는 데 최적. IELTS Task 1에서 가장 자주 출제됨.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 전체적인 경향(상승·하강·횡보) ② 최고점·최저점 ③ 급격한 변화 시기 ④ 여러 선이 있을 경우 비교</p>
+          </div>
+          <div class="tip info">
+            <span class="tip-icon">💡</span>
+            <div><strong>Overview 필수:</strong> "전체적으로 A는 B를 계속 상회했다" 등 1~2문장으로 전체 경향을 반드시 서술할 것.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">📈 상승을 나타내는 동사·명사</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">rise (rose)</div><div class="vocab-ja">상승하다</div><div class="vocab-syn">≈ increase, climb, grow, go up, surge</div></div>
+          <div class="vocab-card"><div class="vocab-en">increase</div><div class="vocab-ja">증가하다</div><div class="vocab-syn">≈ rise, escalate, expand, mount</div></div>
+          <div class="vocab-card"><div class="vocab-en">climb</div><div class="vocab-ja">서서히 오르다</div><div class="vocab-syn">≈ rise steadily, ascend</div></div>
+          <div class="vocab-card"><div class="vocab-en">surge</div><div class="vocab-ja">급증하다</div><div class="vocab-syn">≈ spike, shoot up, rocket, soar</div></div>
+          <div class="vocab-card"><div class="vocab-en">soar</div><div class="vocab-ja">급상승하다</div><div class="vocab-syn">≈ rocket, surge, skyrocket</div></div>
+          <div class="vocab-card"><div class="vocab-en">grow</div><div class="vocab-ja">늘다·성장하다</div><div class="vocab-syn">≈ expand, develop, increase</div></div>
+          <div class="vocab-card"><div class="vocab-en">peak (at)</div><div class="vocab-ja">~에서 최고점에 달하다</div><div class="vocab-syn">≈ reach a peak, hit a high</div></div>
+          <div class="vocab-card"><div class="vocab-en">reach a high of</div><div class="vocab-ja">최고치 ~에 달하다</div><div class="vocab-syn">≈ peak at, hit a high of</div></div>
+        </div>
+
+        <div class="vocab-section-title">📉 하강을 나타내는 동사·명사</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">fall (fell)</div><div class="vocab-ja">하락하다</div><div class="vocab-syn">≈ decrease, drop, decline, go down</div></div>
+          <div class="vocab-card"><div class="vocab-en">decline</div><div class="vocab-ja">감소하다·저하되다</div><div class="vocab-syn">≈ fall, decrease, drop, dip</div></div>
+          <div class="vocab-card"><div class="vocab-en">drop</div><div class="vocab-ja">급락하다</div><div class="vocab-syn">≈ fall, plunge, tumble, dip</div></div>
+          <div class="vocab-card"><div class="vocab-en">plunge</div><div class="vocab-ja">급격히 떨어지다</div><div class="vocab-syn">≈ plummet, crash, nosedive</div></div>
+          <div class="vocab-card"><div class="vocab-en">decrease</div><div class="vocab-ja">감소하다</div><div class="vocab-syn">≈ fall, reduce, diminish, lessen</div></div>
+          <div class="vocab-card"><div class="vocab-en">dip</div><div class="vocab-ja">일시적으로 내려가다</div><div class="vocab-syn">≈ slip, ease, soften</div></div>
+          <div class="vocab-card"><div class="vocab-en">bottom out (at)</div><div class="vocab-ja">~에서 바닥을 치다</div><div class="vocab-syn">≈ reach a low, hit a trough</div></div>
+          <div class="vocab-card"><div class="vocab-en">reach a low of</div><div class="vocab-ja">최저치 ~에 달하다</div><div class="vocab-syn">≈ bottom out at, hit a trough of</div></div>
+        </div>
+
+        <div class="vocab-section-title">➡️ 횡보·변동을 나타내는 표현</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">remain stable</div><div class="vocab-ja">안정된 상태를 유지하다</div><div class="vocab-syn">≈ stay constant, hold steady</div></div>
+          <div class="vocab-card"><div class="vocab-en">level off</div><div class="vocab-ja">횡보하다</div><div class="vocab-syn">≈ plateau, flatten out, stabilise</div></div>
+          <div class="vocab-card"><div class="vocab-en">fluctuate</div><div class="vocab-ja">변동하다·오르내리다</div><div class="vocab-syn">≈ vary, oscillate, swing</div></div>
+          <div class="vocab-card"><div class="vocab-en">plateau</div><div class="vocab-ja">고점에서 멈추다</div><div class="vocab-syn">≈ level off, stabilise, flatten</div></div>
+        </div>
+
+        <div class="vocab-section-title">🔢 변화의 정도를 나타내는 부사·형용사</div>
+        <div class="two-col">
+          <div>
+            <div class="vocab-section-title" style="font-size:10px;margin-bottom:8px">속도·급격함</div>
+            <div class="vocab-grid" style="grid-template-columns:1fr 1fr">
+              <div class="vocab-card"><div class="vocab-en">sharply</div><div class="vocab-ja">급격히</div><div class="vocab-syn">≈ steeply, dramatically</div></div>
+              <div class="vocab-card"><div class="vocab-en">rapidly</div><div class="vocab-ja">급속히</div><div class="vocab-syn">≈ quickly, swiftly</div></div>
+              <div class="vocab-card"><div class="vocab-en">steadily</div><div class="vocab-ja">꾸준히</div><div class="vocab-syn">≈ gradually, consistently</div></div>
+              <div class="vocab-card"><div class="vocab-en">gradually</div><div class="vocab-ja">서서히</div><div class="vocab-syn">≈ slowly, incrementally</div></div>
+              <div class="vocab-card"><div class="vocab-en">suddenly</div><div class="vocab-ja">갑자기</div><div class="vocab-syn">≈ abruptly, unexpectedly</div></div>
+              <div class="vocab-card"><div class="vocab-en">marginally</div><div class="vocab-ja">약간</div><div class="vocab-syn">≈ slightly, minimally</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="vocab-section-title" style="font-size:10px;margin-bottom:8px">크기·정도</div>
+            <div class="vocab-grid" style="grid-template-columns:1fr 1fr">
+              <div class="vocab-card"><div class="vocab-en">significant</div><div class="vocab-ja">현저한</div><div class="vocab-syn">≈ substantial, considerable</div></div>
+              <div class="vocab-card"><div class="vocab-en">dramatic</div><div class="vocab-ja">극적인</div><div class="vocab-syn">≈ marked, pronounced, steep</div></div>
+              <div class="vocab-card"><div class="vocab-en">moderate</div><div class="vocab-ja">적당한</div><div class="vocab-syn">≈ modest, reasonable</div></div>
+              <div class="vocab-card"><div class="vocab-en">slight</div><div class="vocab-ja">약간의</div><div class="vocab-syn">≈ minor, marginal, small</div></div>
+              <div class="vocab-card"><div class="vocab-en">steep</div><div class="vocab-ja">가파른·급격한</div><div class="vocab-syn">≈ sharp, abrupt, dramatic</div></div>
+              <div class="vocab-card"><div class="vocab-en">notable</div><div class="vocab-ja">눈에 띄는</div><div class="vocab-syn">≈ marked, noticeable</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vocab-section-title" style="margin-top:16px">📝 Line Chart 자주 쓰는 표현</div>
+        <div class="phrase-row">
+          <div class="phrase-card c1b"><div class="en">The number of X rose sharply from A to B between 2000 and 2010.</div><div class="ja">X의 수는 2000년부터 2010년 사이에 A에서 B로 급격히 증가했다.</div></div>
+          <div class="phrase-card c1b"><div class="en">There was a steady increase in X over the period.</div><div class="ja">해당 기간 동안 X의 꾸준한 증가가 나타났다.</div></div>
+          <div class="phrase-card c1b"><div class="en">X peaked at [number] in [year] before declining.</div><div class="ja">X는 [연도]에 [수치]에서 정점을 찍은 후 하락했다.</div></div>
+          <div class="phrase-card c1b"><div class="en">X and Y followed a similar trend throughout the period.</div><div class="ja">X와 Y는 기간 전반에 걸쳐 유사한 추세를 보였다.</div></div>
+          <div class="phrase-card c1b"><div class="en">X fluctuated throughout the period, ranging from A to B.</div><div class="ja">X는 기간 내내 변동하며 A에서 B 범위를 오갔다.</div></div>
+          <div class="phrase-card c1b"><div class="en">Overall, X showed an upward trend while Y remained relatively stable.</div><div class="ja">전체적으로 X는 상승 추세를 보인 반면, Y는 비교적 안정적이었다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. BAR CHART -->
+<section class="section" id="bar">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c2">02</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Bar Chart / Bar Graph</div>
+        <div class="graph-ja">막대 그래프 — 카테고리 간 비교에 최적</div>
+        <span class="graph-tag bg2">카테고리 비교 / 나란한 차이</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 220 140" width="220" height="140" xmlns="http://www.w3.org/2000/svg">
+            <line x1="28" y1="10" x2="28" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="28" y1="110" x2="215" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="28" y1="85" x2="215" y2="85" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="28" y1="60" x2="215" y2="60" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="28" y1="35" x2="215" y2="35" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <rect x="38" y="42" width="14" height="68" fill="#2a6e4a"/>
+            <rect x="38" y="70" width="14" height="40" fill="#2a6e4a" opacity="0.4"/>
+            <rect x="74" y="28" width="14" height="82" fill="#2a6e4a"/>
+            <rect x="74" y="55" width="14" height="55" fill="#2a6e4a" opacity="0.4"/>
+            <rect x="110" y="55" width="14" height="55" fill="#2a6e4a"/>
+            <rect x="110" y="80" width="14" height="30" fill="#2a6e4a" opacity="0.4"/>
+            <rect x="146" y="35" width="14" height="75" fill="#2a6e4a"/>
+            <rect x="146" y="62" width="14" height="48" fill="#2a6e4a" opacity="0.4"/>
+            <rect x="182" y="65" width="14" height="45" fill="#2a6e4a"/>
+            <rect x="182" y="88" width="14" height="22" fill="#2a6e4a" opacity="0.4"/>
+            <text x="45" y="122" font-size="7" fill="#8a8480" text-anchor="middle">UK</text>
+            <text x="81" y="122" font-size="7" fill="#8a8480" text-anchor="middle">US</text>
+            <text x="117" y="122" font-size="7" fill="#8a8480" text-anchor="middle">AU</text>
+            <text x="153" y="122" font-size="7" fill="#8a8480" text-anchor="middle">CA</text>
+            <text x="189" y="122" font-size="7" fill="#8a8480" text-anchor="middle">JP</text>
+            <text x="24" y="113" font-size="7" fill="#8a8480" text-anchor="end">0</text>
+            <text x="24" y="88" font-size="7" fill="#8a8480" text-anchor="end">25</text>
+            <text x="24" y="63" font-size="7" fill="#8a8480" text-anchor="end">50</text>
+            <text x="24" y="38" font-size="7" fill="#8a8480" text-anchor="end">75</text>
+            <rect x="30" y="12" width="8" height="8" fill="#2a6e4a"/>
+            <text x="41" y="19" font-size="7" fill="#4a4640">2020</text>
+            <rect x="65" y="12" width="8" height="8" fill="#2a6e4a" opacity="0.4"/>
+            <text x="76" y="19" font-size="7" fill="#4a4640">2015</text>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>세로 막대(vertical) 또는 가로 막대(horizontal)를 사용해 <strong>여러 카테고리를 비교</strong>하는 그래프. 시계열 비교(grouped bar)나 내역 비교(stacked bar) 등 종류가 있음.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 최댓값·최솟값 카테고리 ② 특히 차이가 큰 쌍 ③ 여러 연도가 있을 경우 변화 ④ 비슷한 값의 그룹</p>
+          </div>
+          <div class="tip good">
+            <span class="tip-icon">✅</span>
+            <div>모든 막대를 하나씩 설명하지 말 것. <strong>특징적인 것·비교할 수 있는 것</strong>을 골라서 서술한다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">📊 비교를 나타내는 표현</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">the highest / the most</div><div class="vocab-ja">가장 높은·가장 많은</div><div class="vocab-syn">≈ the greatest, the largest, the biggest</div></div>
+          <div class="vocab-card"><div class="vocab-en">the lowest / the least</div><div class="vocab-ja">가장 낮은·가장 적은</div><div class="vocab-syn">≈ the smallest, the fewest, the minimum</div></div>
+          <div class="vocab-card"><div class="vocab-en">higher than</div><div class="vocab-ja">~보다 높은</div><div class="vocab-syn">≈ greater than, above, exceeding</div></div>
+          <div class="vocab-card"><div class="vocab-en">lower than</div><div class="vocab-ja">~보다 낮은</div><div class="vocab-syn">≈ less than, below, under</div></div>
+          <div class="vocab-card"><div class="vocab-en">double / twice as much</div><div class="vocab-ja">2배</div><div class="vocab-syn">≈ twice the figure, two times as high</div></div>
+          <div class="vocab-card"><div class="vocab-en">roughly / approximately</div><div class="vocab-ja">대략</div><div class="vocab-syn">≈ around, about, nearly, almost</div></div>
+          <div class="vocab-card"><div class="vocab-en">comparable to</div><div class="vocab-ja">~에 필적하는·비슷한</div><div class="vocab-syn">≈ similar to, close to, on a par with</div></div>
+          <div class="vocab-card"><div class="vocab-en">in contrast to</div><div class="vocab-ja">~와 대조적으로</div><div class="vocab-syn">≈ compared with, unlike, whereas</div></div>
+        </div>
+
+        <div class="vocab-section-title">📝 Bar Chart 자주 쓰는 표현</div>
+        <div class="phrase-row">
+          <div class="phrase-card c2b"><div class="en">The US recorded the highest figure at X, while Japan had the lowest at Y.</div><div class="ja">미국이 X로 최고치를 기록한 반면, 일본은 Y로 최저였다.</div></div>
+          <div class="phrase-card c2b"><div class="en">X was approximately double that of Y.</div><div class="ja">X는 Y의 약 2배였다.</div></div>
+          <div class="phrase-card c2b"><div class="en">The figures for A and B were broadly similar, both standing at around X.</div><div class="ja">A와 B의 수치는 대체로 비슷하며, 둘 다 약 X 수준이었다.</div></div>
+          <div class="phrase-card c2b"><div class="en">In contrast, C showed a notably lower figure compared to the other categories.</div><div class="ja">대조적으로 C는 다른 카테고리에 비해 현저히 낮은 수치를 보였다.</div></div>
+          <div class="phrase-card c2b"><div class="en">Overall, X accounted for the largest share, whereas Y contributed the least.</div><div class="ja">전체적으로 X가 가장 큰 비율을 차지한 반면, Y의 비율은 가장 작았다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PIE CHART -->
+<section class="section" id="pie">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c3">03</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Pie Chart</div>
+        <div class="graph-ja">원형 그래프 — 전체에 대한 비율·내역을 나타냄</div>
+        <span class="graph-tag bg3">비율·점유율 / 내역 비교</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 200 160" width="200" height="160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M80,85 L80,25 A60,60 0 0,1 133,110 Z" fill="#1a4a7a"/>
+            <path d="M80,85 L133,110 A60,60 0 0,1 50,140 Z" fill="#2e7d8a"/>
+            <path d="M80,85 L50,140 A60,60 0 0,1 20,62 Z" fill="#4a9ab8"/>
+            <path d="M80,85 L20,62 A60,60 0 0,1 50,29 Z" fill="#7abccc"/>
+            <path d="M80,85 L50,29 A60,60 0 0,1 80,25 Z" fill="#c0dde8"/>
+            <circle cx="80" cy="85" r="20" fill="white" opacity="0.9"/>
+            <text x="80" y="88" font-size="8" fill="#1a4a7a" text-anchor="middle" font-weight="bold">Total</text>
+            <rect x="150" y="18" width="8" height="8" fill="#1a4a7a"/>
+            <text x="162" y="25" font-size="7" fill="#4a4640">Transport 35%</text>
+            <rect x="150" y="34" width="8" height="8" fill="#2e7d8a"/>
+            <text x="162" y="41" font-size="7" fill="#4a4640">Housing 25%</text>
+            <rect x="150" y="50" width="8" height="8" fill="#4a9ab8"/>
+            <text x="162" y="57" font-size="7" fill="#4a4640">Food 20%</text>
+            <rect x="150" y="66" width="8" height="8" fill="#7abccc"/>
+            <text x="162" y="73" font-size="7" fill="#4a4640">Education 12%</text>
+            <rect x="150" y="82" width="8" height="8" fill="#c0dde8"/>
+            <text x="162" y="89" font-size="7" fill="#4a4640">Other 8%</text>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>원을 부채꼴로 나눠 <strong>전체에 대한 각 카테고리의 비율</strong>을 나타냄. 합계는 반드시 100%. 두 원형 그래프를 비교하는 문제도 자주 출제됨.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 최대·최소 섹션 ② 전체의 절반 이상을 차지하는 것이 있는지 ③ 비슷한 비율의 그룹 ④ 두 원을 비교할 경우 증감한 부분</p>
+          </div>
+          <div class="tip warn">
+            <span class="tip-icon">⚠️</span>
+            <div>작은 섹션을 모두 나열하지 말 것. <strong>큰 것부터 순서대로</strong>, 비교할 수 있는 것을 그룹화하여 서술할 것.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">🥧 비율을 나타내는 어휘</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">account for</div><div class="vocab-ja">~을 차지하다</div><div class="vocab-syn">≈ make up, comprise, represent, constitute</div></div>
+          <div class="vocab-card"><div class="vocab-en">make up</div><div class="vocab-ja">~을 구성하다·차지하다</div><div class="vocab-syn">≈ account for, comprise, form</div></div>
+          <div class="vocab-card"><div class="vocab-en">constitute</div><div class="vocab-ja">~을 구성하다</div><div class="vocab-syn">≈ make up, account for, represent</div></div>
+          <div class="vocab-card"><div class="vocab-en">proportion</div><div class="vocab-ja">비율</div><div class="vocab-syn">≈ share, percentage, fraction, ratio</div></div>
+          <div class="vocab-card"><div class="vocab-en">the majority of</div><div class="vocab-ja">대부분</div><div class="vocab-syn">≈ the bulk of, most of, over half</div></div>
+          <div class="vocab-card"><div class="vocab-en">a quarter of</div><div class="vocab-ja">4분의 1</div><div class="vocab-syn">≈ 25%, one in four</div></div>
+          <div class="vocab-card"><div class="vocab-en">nearly half</div><div class="vocab-ja">거의 절반</div><div class="vocab-syn">≈ just under 50%, almost half</div></div>
+          <div class="vocab-card"><div class="vocab-en">a small minority</div><div class="vocab-ja">극히 소수·소량</div><div class="vocab-syn">≈ a fraction, less than 10%</div></div>
+        </div>
+
+        <div class="vocab-section-title">📝 Pie Chart 자주 쓰는 표현</div>
+        <div class="phrase-row">
+          <div class="phrase-card c3b"><div class="en">Transport accounted for the largest share at 35%.</div><div class="ja">교통비가 35%로 가장 큰 비율을 차지했다.</div></div>
+          <div class="phrase-card c3b"><div class="en">Together, transport and housing made up 60% of the total.</div><div class="ja">교통비와 주거비를 합하면 전체의 60%를 차지했다.</div></div>
+          <div class="phrase-card c3b"><div class="en">Other categories each represented less than 20% of the whole.</div><div class="ja">다른 카테고리는 각각 전체의 20% 미만이었다.</div></div>
+          <div class="phrase-card c3b"><div class="en">The proportion spent on food was approximately twice that of education.</div><div class="ja">식비로 지출된 비율은 교육비의 약 2배였다.</div></div>
+          <div class="phrase-card c3b"><div class="en">Compared to the 2000 figures, the share of X increased notably by 2020.</div><div class="ja">2000년 데이터와 비교하면 2020년까지 X의 비율이 현저히 증가했다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TABLE -->
+<section class="section" id="table">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c4">04</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Table</div>
+        <div class="graph-ja">표 — 다차원 데이터를 정리해 비교함</div>
+        <span class="graph-tag bg4">다변수 비교 / 수치 정리</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 220 150" width="220" height="150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="200" height="20" fill="#6b3fa0" rx="3"/>
+            <text x="60" y="23" font-size="7" fill="white" text-anchor="middle">Country</text>
+            <text x="105" y="23" font-size="7" fill="white" text-anchor="middle">2000</text>
+            <text x="145" y="23" font-size="7" fill="white" text-anchor="middle">2010</text>
+            <text x="185" y="23" font-size="7" fill="white" text-anchor="middle">2020</text>
+            <rect x="10" y="30" width="200" height="20" fill="rgba(107,63,160,0.07)"/>
+            <text x="60" y="43" font-size="7" fill="#1a1814" text-anchor="middle">UK</text>
+            <text x="105" y="43" font-size="7" fill="#1a1814" text-anchor="middle">42.3</text>
+            <text x="145" y="43" font-size="7" fill="#1a1814" text-anchor="middle">58.7</text>
+            <text x="185" y="43" font-size="7" fill="#1a1814" text-anchor="middle">73.1</text>
+            <rect x="10" y="50" width="200" height="20" fill="white"/>
+            <text x="60" y="63" font-size="7" fill="#1a1814" text-anchor="middle">USA</text>
+            <text x="105" y="63" font-size="7" fill="#1a1814" text-anchor="middle">67.8</text>
+            <text x="145" y="63" font-size="7" fill="#1a1814" text-anchor="middle">78.2</text>
+            <text x="185" y="63" font-size="7" fill="#1a1814" text-anchor="middle">89.4</text>
+            <rect x="10" y="70" width="200" height="20" fill="rgba(107,63,160,0.07)"/>
+            <text x="60" y="83" font-size="7" fill="#1a1814" text-anchor="middle">Japan</text>
+            <text x="105" y="83" font-size="7" fill="#1a1814" text-anchor="middle">31.2</text>
+            <text x="145" y="83" font-size="7" fill="#1a1814" text-anchor="middle">44.5</text>
+            <text x="185" y="83" font-size="7" fill="#1a1814" text-anchor="middle">61.8</text>
+            <rect x="10" y="90" width="200" height="20" fill="white"/>
+            <text x="60" y="103" font-size="7" fill="#1a1814" text-anchor="middle">Australia</text>
+            <text x="105" y="103" font-size="7" fill="#1a1814" text-anchor="middle">55.6</text>
+            <text x="145" y="103" font-size="7" fill="#1a1814" text-anchor="middle">64.1</text>
+            <text x="185" y="103" font-size="7" fill="#1a1814" text-anchor="middle">75.9</text>
+            <rect x="10" y="110" width="200" height="20" fill="rgba(107,63,160,0.07)"/>
+            <text x="60" y="123" font-size="7" fill="#1a1814" text-anchor="middle">Canada</text>
+            <text x="105" y="123" font-size="7" fill="#1a1814" text-anchor="middle">48.3</text>
+            <text x="145" y="123" font-size="7" fill="#1a1814" text-anchor="middle">59.0</text>
+            <text x="185" y="123" font-size="7" fill="#1a1814" text-anchor="middle">70.2</text>
+            <rect x="10" y="10" width="200" height="120" fill="none" stroke="#d8d2c4" stroke-width="1" rx="3"/>
+            <line x1="90" y1="10" x2="90" y2="130" stroke="#d8d2c4" stroke-width="0.5"/>
+            <line x1="130" y1="10" x2="130" y2="130" stroke="#d8d2c4" stroke-width="0.5"/>
+            <line x1="170" y1="10" x2="170" y2="130" stroke="#d8d2c4" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>행과 열로 구성된 데이터 목록. 그래프보다 많은 정보를 담을 수 있음. <strong>여러 나라·연도·카테고리를 동시에 비교</strong>할 수 있다. 중요한 경향을 선별하여 서술하는 능력이 요구됨.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 최대·최솟값과 해당 셀 ② 증감이 현저한 행·열 ③ 비슷한 경향을 가진 그룹 ④ 두드러진 예외(다른 것과 크게 다른 데이터)</p>
+          </div>
+          <div class="tip info">
+            <span class="tip-icon">📌</span>
+            <div>표의 모든 수치를 나열하지 말 것. <strong>가장 특징적인 비교 포인트</strong>를 2~3가지 골라 설명한다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">📋 표를 설명하는 어휘·표현</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">the data shows / reveals</div><div class="vocab-ja">데이터는 ~을 보여준다·드러낸다</div><div class="vocab-syn">≈ illustrates, indicates, demonstrates</div></div>
+          <div class="vocab-card"><div class="vocab-en">figures for</div><div class="vocab-ja">~에 관한 수치</div><div class="vocab-syn">≈ data for, statistics on, numbers for</div></div>
+          <div class="vocab-card"><div class="vocab-en">stand at</div><div class="vocab-ja">~의 값이다</div><div class="vocab-syn">≈ be recorded at, sit at, be measured at</div></div>
+          <div class="vocab-card"><div class="vocab-en">with the exception of</div><div class="vocab-ja">~을 제외하고</div><div class="vocab-syn">≈ except for, apart from, aside from</div></div>
+          <div class="vocab-card"><div class="vocab-en">overall pattern</div><div class="vocab-ja">전체적인 경향</div><div class="vocab-syn">≈ general trend, broad pattern</div></div>
+          <div class="vocab-card"><div class="vocab-en">a striking difference</div><div class="vocab-ja">현저한 차이</div><div class="vocab-syn">≈ a notable gap, a marked variation</div></div>
+        </div>
+        <div class="phrase-row" style="margin-top:12px">
+          <div class="phrase-card c4b"><div class="en">The USA consistently recorded the highest figures across all three years.</div><div class="ja">미국은 3년 모두에 걸쳐 일관되게 최고치를 기록했다.</div></div>
+          <div class="phrase-card c4b"><div class="en">Japan's figures, while the lowest in 2000, rose considerably by 2020.</div><div class="ja">일본의 수치는 2000년에 최저였지만 2020년까지 상당히 상승했다.</div></div>
+          <div class="phrase-card c4b"><div class="en">All countries showed an upward trend over the 20-year period.</div><div class="ja">모든 나라가 20년에 걸쳐 상승 추세를 보였다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PROCESS DIAGRAM -->
+<section class="section" id="process">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c5">05</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Process Diagram</div>
+        <div class="graph-ja">프로세스 다이어그램 — 순서·흐름·사이클을 설명함</div>
+        <span class="graph-tag bg5">순서·공정 / 자연 사이클</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 220 150" width="220" height="150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="12" width="50" height="24" rx="4" fill="#b8860b" opacity="0.85"/>
+            <text x="35" y="27" font-size="6.5" fill="white" text-anchor="middle">Raw Material</text>
+            <line x1="60" y1="24" x2="78" y2="24" stroke="#b8860b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="78" y="12" width="50" height="24" rx="4" fill="#b8860b" opacity="0.85"/>
+            <text x="103" y="27" font-size="6.5" fill="white" text-anchor="middle">Processing</text>
+            <line x1="128" y1="24" x2="148" y2="24" stroke="#b8860b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="148" y="12" width="60" height="24" rx="4" fill="#b8860b" opacity="0.85"/>
+            <text x="178" y="27" font-size="6.5" fill="white" text-anchor="middle">Quality Check</text>
+            <line x1="178" y1="36" x2="178" y2="56" stroke="#b8860b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="148" y="56" width="60" height="24" rx="4" fill="#c8a020" opacity="0.85"/>
+            <text x="178" y="71" font-size="6.5" fill="white" text-anchor="middle">Packaging</text>
+            <line x1="148" y1="68" x2="128" y2="68" stroke="#b8860b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="78" y="56" width="50" height="24" rx="4" fill="#c8a020" opacity="0.85"/>
+            <text x="103" y="71" font-size="6.5" fill="white" text-anchor="middle">Distribution</text>
+            <line x1="78" y1="68" x2="60" y2="68" stroke="#b8860b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <rect x="10" y="56" width="50" height="24" rx="4" fill="#c8a020" opacity="0.85"/>
+            <text x="35" y="71" font-size="6.5" fill="white" text-anchor="middle">End User</text>
+            <path d="M35,80 Q35,115 103,115 Q170,115 178,80" fill="none" stroke="#b8860b" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr2)"/>
+            <text x="103" y="128" font-size="7" fill="#8a8480" text-anchor="middle">Feedback / Recycling</text>
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#b8860b"/>
+              </marker>
+              <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#b8860b"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>화살표로 연결된 박스나 도형으로 <strong>공정·순서·사이클</strong>을 나타냄. 제조 프로세스(인위적)와 자연 사이클(물의 순환 등) 두 종류가 있음.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 전체 단계 수(how many stages) ② 첫 번째와 마지막 단계 ③ 순환하는지 여부 ④ 각 단계에서 무슨 일이 일어나는지</p>
+          </div>
+          <div class="tip good">
+            <span class="tip-icon">✅</span>
+            <div>시제는 <strong>현재형 또는 수동태</strong>(is processed, are transferred)를 사용하는 것이 기본.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">🔄 순서·프로세스를 나타내는 어휘</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">firstly / initially</div><div class="vocab-ja">먼저·처음에</div><div class="vocab-syn">≈ first of all, to begin with, at the outset</div></div>
+          <div class="vocab-card"><div class="vocab-en">subsequently</div><div class="vocab-ja">그 후에</div><div class="vocab-syn">≈ then, next, after this, following this</div></div>
+          <div class="vocab-card"><div class="vocab-en">finally / ultimately</div><div class="vocab-ja">마지막으로·최종적으로</div><div class="vocab-syn">≈ lastly, in the final stage, eventually</div></div>
+          <div class="vocab-card"><div class="vocab-en">is/are then</div><div class="vocab-ja">다음으로 ~된다(수동태)</div><div class="vocab-syn">≈ is subsequently, is next, is then passed to</div></div>
+          <div class="vocab-card"><div class="vocab-en">as a result of</div><div class="vocab-ja">~의 결과로</div><div class="vocab-syn">≈ due to, owing to, as a consequence</div></div>
+          <div class="vocab-card"><div class="vocab-en">once / when</div><div class="vocab-ja">~하면·~할 때</div><div class="vocab-syn">≈ after, upon completion of</div></div>
+          <div class="vocab-card"><div class="vocab-en">in total, there are X stages</div><div class="vocab-ja">총 X단계가 있다</div><div class="vocab-syn">≈ the process involves X steps</div></div>
+          <div class="vocab-card"><div class="vocab-en">the process begins with</div><div class="vocab-ja">프로세스는 ~부터 시작된다</div><div class="vocab-syn">≈ the first stage involves, it starts with</div></div>
+        </div>
+
+        <div class="vocab-section-title">📝 Process Diagram 자주 쓰는 표현</div>
+        <div class="phrase-row">
+          <div class="phrase-card c5b"><div class="en">The diagram illustrates the process by which X is produced.</div><div class="ja">이 그림은 X가 생산되는 과정을 나타내고 있다.</div></div>
+          <div class="phrase-card c5b"><div class="en">Overall, the process involves six distinct stages, beginning with raw materials and ending with distribution to consumers.</div><div class="ja">전체적으로 이 프로세스는 6개의 단계로 이루어지며, 원자재에서 시작해 소비자 배송으로 끝난다.</div></div>
+          <div class="phrase-card c5b"><div class="en">Initially, the raw materials are collected and transported to a processing plant.</div><div class="ja">먼저 원자재가 수집되어 가공 공장으로 운반된다.</div></div>
+          <div class="phrase-card c5b"><div class="en">Once the product passes quality checks, it is packaged and sent for distribution.</div><div class="ja">품질 검사를 통과하면 제품은 포장되어 유통에 보내진다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MAP -->
+<section class="section" id="map">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c6">06</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Map</div>
+        <div class="graph-ja">지도 — 장소·변화·도시 개발을 비교함</div>
+        <span class="graph-tag bg6">장소의 변화 / Before &amp; After</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap" style="gap:8px;flex-direction:column;align-items:flex-start;padding:10px">
+          <svg viewBox="0 0 210 130" width="210" height="130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="90" height="90" rx="3" fill="#e8e4d8" stroke="#d8d2c4"/>
+            <text x="50" y="15" font-size="7" fill="#8a8480" text-anchor="middle" font-weight="bold">BEFORE (2000)</text>
+            <rect x="10" y="20" width="40" height="35" rx="2" fill="#4a8a5a" opacity="0.5"/>
+            <text x="30" y="40" font-size="6" fill="white" text-anchor="middle">Forest</text>
+            <rect x="55" y="20" width="35" height="35" rx="2" fill="#c8a850" opacity="0.5"/>
+            <text x="72" y="40" font-size="6" fill="white" text-anchor="middle">Farm</text>
+            <path d="M10,75 Q50,65 90,72" fill="none" stroke="#2e7d8a" stroke-width="3"/>
+            <text x="50" y="86" font-size="6" fill="#2e7d8a" text-anchor="middle">River</text>
+            <rect x="105" y="5" width="100" height="90" rx="3" fill="#e8e4d8" stroke="#d8d2c4"/>
+            <text x="155" y="15" font-size="7" fill="#8a8480" text-anchor="middle" font-weight="bold">AFTER (2020)</text>
+            <rect x="110" y="20" width="40" height="35" rx="2" fill="#2e7d8a" opacity="0.6"/>
+            <text x="130" y="40" font-size="6" fill="white" text-anchor="middle">Offices</text>
+            <rect x="155" y="20" width="45" height="35" rx="2" fill="#4a8a5a" opacity="0.6"/>
+            <text x="178" y="40" font-size="6" fill="white" text-anchor="middle">Park</text>
+            <rect x="110" y="60" width="95" height="8" fill="#9a9080"/>
+            <text x="157" y="67" font-size="5.5" fill="white" text-anchor="middle">New Road</text>
+            <path d="M110,80 Q155,72 205,78" fill="none" stroke="#2e7d8a" stroke-width="3"/>
+            <line x1="96" y1="50" x2="103" y2="50" stroke="#8a8480" stroke-width="1.5" marker-end="url(#marr)"/>
+            <defs>
+              <marker id="marr" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto">
+                <path d="M0,0 L5,2.5 L0,5 Z" fill="#8a8480"/>
+              </marker>
+            </defs>
+            <text x="50" y="105" font-size="6.5" fill="#4a4640" text-anchor="middle">Forest → Offices</text>
+            <text x="155" y="105" font-size="6.5" fill="#4a4640" text-anchor="middle">Farm → Park + Road</text>
+            <text x="50" y="113" font-size="6" fill="#8a8480" text-anchor="middle">(완전히 변화)</text>
+            <text x="155" y="113" font-size="6" fill="#8a8480" text-anchor="middle">(신설·변용)</text>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>지도의 <strong>Before / After</strong>(과거와 현재)를 비교하는 문제가 주류. 마을·시설·토지 이용이 어떻게 변했는지를 설명함.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 새로 생긴 것(new buildings, added features) ② 철거·변경된 것 ③ 변하지 않은 것 ④ 위치 관계(north, south, adjacent to)</p>
+          </div>
+          <div class="tip info">
+            <span class="tip-icon">🗺️</span>
+            <div>"북·남·동·서"나 "~의 옆·중심" 등 <strong>위치를 나타내는 표현</strong>이 필수. 변화 전은 과거형, 변화 후는 현재형으로 쓸 것.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">📍 위치·방향을 나타내는 어휘</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">to the north/south of</div><div class="vocab-ja">~의 북쪽/남쪽에</div><div class="vocab-syn">≈ in the northern/southern part of</div></div>
+          <div class="vocab-card"><div class="vocab-en">in the centre of</div><div class="vocab-ja">~의 중심에</div><div class="vocab-syn">≈ centrally located, at the heart of</div></div>
+          <div class="vocab-card"><div class="vocab-en">adjacent to</div><div class="vocab-ja">~에 인접하여</div><div class="vocab-syn">≈ next to, alongside, beside, neighbouring</div></div>
+          <div class="vocab-card"><div class="vocab-en">opposite</div><div class="vocab-ja">~의 맞은편에</div><div class="vocab-syn">≈ across from, facing</div></div>
+          <div class="vocab-card"><div class="vocab-en">surrounding</div><div class="vocab-ja">~을 둘러싸는</div><div class="vocab-syn">≈ encircling, bordering</div></div>
+          <div class="vocab-card"><div class="vocab-en">in the foreground</div><div class="vocab-ja">전경에</div><div class="vocab-syn">≈ at the front, in the front area</div></div>
+        </div>
+
+        <div class="vocab-section-title">🔄 변화를 나타내는 동사 (Map 전용)</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">was replaced by</div><div class="vocab-ja">~으로 교체되었다</div><div class="vocab-syn">≈ was converted to, was transformed into</div></div>
+          <div class="vocab-card"><div class="vocab-en">was demolished</div><div class="vocab-ja">철거되었다</div><div class="vocab-syn">≈ was removed, was cleared, was torn down</div></div>
+          <div class="vocab-card"><div class="vocab-en">was constructed</div><div class="vocab-ja">건설되었다</div><div class="vocab-syn">≈ was built, was erected, was developed</div></div>
+          <div class="vocab-card"><div class="vocab-en">was extended</div><div class="vocab-ja">확장되었다</div><div class="vocab-syn">≈ was expanded, was enlarged, was widened</div></div>
+          <div class="vocab-card"><div class="vocab-en">remained unchanged</div><div class="vocab-ja">변하지 않았다</div><div class="vocab-syn">≈ stayed the same, was retained, was preserved</div></div>
+          <div class="vocab-card"><div class="vocab-en">a new X was added</div><div class="vocab-ja">새로운 X가 추가되었다</div><div class="vocab-syn">≈ X was introduced, X was established</div></div>
+        </div>
+
+        <div class="phrase-row" style="margin-top:12px">
+          <div class="phrase-card c6b"><div class="en">The most significant change is that the forest to the west was cleared and replaced by office buildings.</div><div class="ja">가장 큰 변화는 서쪽의 숲이 개간되어 사무용 건물로 교체된 것이다.</div></div>
+          <div class="phrase-card c6b"><div class="en">A new road was constructed to the south, running parallel to the river.</div><div class="ja">강과 평행하게 달리는 새 도로가 남쪽에 건설되었다.</div></div>
+          <div class="phrase-card c6b"><div class="en">The river, which remained unchanged, continues to flow along the southern boundary.</div><div class="ja">변하지 않은 강은 여전히 남쪽 경계를 따라 흐르고 있다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MIXED -->
+<section class="section" id="mixed">
+  <div class="graph-block">
+    <div class="graph-header">
+      <div class="graph-num c7">07</div>
+      <div class="graph-title-block">
+        <div class="graph-en">Mixed / Combined Chart</div>
+        <div class="graph-ja">복합 그래프 — 2종류 이상의 그래프를 조합함</div>
+        <span class="graph-tag bg7">복합 비교 / 이중 축 그래프</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-cols">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 220 145" width="220" height="145" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="10" x2="30" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="30" y1="110" x2="210" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="210" y1="10" x2="210" y2="110" stroke="#d8d2c4" stroke-width="1"/>
+            <line x1="30" y1="85" x2="210" y2="85" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="30" y1="60" x2="210" y2="60" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="30" y1="35" x2="210" y2="35" stroke="#d8d2c4" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <rect x="45" y="55" width="18" height="55" fill="#8b2252" opacity="0.75"/>
+            <rect x="85" y="40" width="18" height="70" fill="#8b2252" opacity="0.75"/>
+            <rect x="125" y="48" width="18" height="62" fill="#8b2252" opacity="0.75"/>
+            <rect x="165" y="30" width="18" height="80" fill="#8b2252" opacity="0.75"/>
+            <polyline points="54,72 94,55 134,60 174,38" fill="none" stroke="#c8b878" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="54" cy="72" r="3" fill="#c8b878"/>
+            <circle cx="94" cy="55" r="3" fill="#c8b878"/>
+            <circle cx="134" cy="60" r="3" fill="#c8b878"/>
+            <circle cx="174" cy="38" r="3" fill="#c8b878"/>
+            <text x="54" y="122" font-size="7" fill="#8a8480" text-anchor="middle">2000</text>
+            <text x="94" y="122" font-size="7" fill="#8a8480" text-anchor="middle">2005</text>
+            <text x="134" y="122" font-size="7" fill="#8a8480" text-anchor="middle">2010</text>
+            <text x="174" y="122" font-size="7" fill="#8a8480" text-anchor="middle">2015</text>
+            <text x="26" y="113" font-size="7" fill="#8b2252" text-anchor="end">0</text>
+            <text x="26" y="63" font-size="7" fill="#8b2252" text-anchor="end">50</text>
+            <text x="26" y="38" font-size="7" fill="#8b2252" text-anchor="end">75</text>
+            <text x="214" y="63" font-size="7" fill="#c8b878">50</text>
+            <text x="214" y="38" font-size="7" fill="#c8b878">75</text>
+            <rect x="32" y="130" width="8" height="8" fill="#8b2252" opacity="0.75"/>
+            <text x="43" y="137" font-size="7" fill="#4a4640">Production (bar)</text>
+            <line x1="110" y1="134" x2="125" y2="134" stroke="#c8b878" stroke-width="2"/>
+            <text x="128" y="137" font-size="7" fill="#4a4640">Price (line)</text>
+          </svg>
+        </div>
+        <div>
+          <div class="what-box">
+            <h3>어떤 그래프인가?</h3>
+            <p>막대 그래프와 꺾은선 그래프 등 <strong>2종류의 그래프를 하나로 조합한</strong> 것. 이중 축(좌우 각각 다른 단위)을 갖는 경우가 많음.</p>
+          </div>
+          <div class="what-box">
+            <h3>무엇에 주목해서 읽어야 하나?</h3>
+            <p>① 두 데이터가 연동하는지(상관) ② 반대로 움직이지는 않는지(역상관) ③ 각 데이터의 최대·최솟값</p>
+          </div>
+          <div class="tip warn">
+            <span class="tip-icon">⚠️</span>
+            <div>두 그래프를 <strong>각각 설명한 후 비교</strong>하는 구성이 쓰기 쉬움. 단위·축이 다른 점에 주의.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-section">
+        <div class="vocab-section-title">🔗 두 데이터의 관계를 나타내는 어휘</div>
+        <div class="vocab-grid">
+          <div class="vocab-card"><div class="vocab-en">correlate with</div><div class="vocab-ja">~와 상관관계가 있다</div><div class="vocab-syn">≈ correspond to, mirror, track</div></div>
+          <div class="vocab-card"><div class="vocab-en">in line with</div><div class="vocab-ja">~와 연동하여</div><div class="vocab-syn">≈ in keeping with, consistent with</div></div>
+          <div class="vocab-card"><div class="vocab-en">inversely related</div><div class="vocab-ja">역상관의</div><div class="vocab-syn">≈ negatively correlated, opposite trend</div></div>
+          <div class="vocab-card"><div class="vocab-en">whereas</div><div class="vocab-ja">~인 반면</div><div class="vocab-syn">≈ while, in contrast, on the other hand</div></div>
+          <div class="vocab-card"><div class="vocab-en">despite / although</div><div class="vocab-ja">~에도 불구하고</div><div class="vocab-syn">≈ even though, in spite of</div></div>
+          <div class="vocab-card"><div class="vocab-en">followed a similar pattern</div><div class="vocab-ja">유사한 경향을 보였다</div><div class="vocab-syn">≈ mirrored, echoed, tracked</div></div>
+        </div>
+        <div class="phrase-row" style="margin-top:12px">
+          <div class="phrase-card c7b"><div class="en">As production rose steadily, prices followed a broadly similar upward trend.</div><div class="ja">생산량이 꾸준히 증가함에 따라 가격도 대체로 유사한 상승 추세를 보였다.</div></div>
+          <div class="phrase-card c7b"><div class="en">The bar chart shows total production, while the line represents average price.</div><div class="ja">막대 그래프는 총 생산량을, 꺾은선은 평균 가격을 나타낸다.</div></div>
+          <div class="phrase-card c7b"><div class="en">Overall, both indicators increased over the period, though production grew at a faster rate.</div><div class="ja">전체적으로 두 지표 모두 기간 동안 증가했으나, 생산량이 더 빠른 속도로 성장했다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSAL VOCABULARY -->
+<section class="section" id="universal" style="padding-top:0">
+  <div class="univ-section">
+    <div class="univ-title">Universal Vocabulary</div>
+    <div class="univ-sub">어떤 그래프 유형에도 사용할 수 있는 어휘·표현 완전 목록</div>
+
+    <div class="univ-grid">
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">📊 데이터를 "보여주는" 동사 (그래프의 주어로 사용)</div>
+        <div class="univ-word"><span class="uw">illustrate</span><span class="uj">도식화하다</span></div>
+        <div class="univ-word"><span class="uw">show</span><span class="uj">보여주다</span></div>
+        <div class="univ-word"><span class="uw">indicate</span><span class="uj">나타내다·시사하다</span></div>
+        <div class="univ-word"><span class="uw">demonstrate</span><span class="uj">명확히 보여주다</span></div>
+        <div class="univ-word"><span class="uw">reveal</span><span class="uj">드러내다</span></div>
+        <div class="univ-word"><span class="uw">present</span><span class="uj">제시하다</span></div>
+        <div class="univ-word"><span class="uw">depict</span><span class="uj">묘사하다</span></div>
+        <div class="univ-word"><span class="uw">display</span><span class="uj">표시하다</span></div>
+        <div class="univ-word"><span class="uw">compare</span><span class="uj">비교하다</span></div>
+        <div class="univ-word"><span class="uw">outline</span><span class="uj">개요를 보여주다</span></div>
+      </div>
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">📝 Introduction 바꿔 쓰기 표현</div>
+        <div class="univ-word"><span class="uw">graph / chart / diagram</span><span class="uj">그래프·도표</span></div>
+        <div class="univ-word"><span class="uw">figure / illustration</span><span class="uj">그림·도해</span></div>
+        <div class="univ-word"><span class="uw">data / information</span><span class="uj">데이터·정보</span></div>
+        <div class="univ-word"><span class="uw">statistics / figures</span><span class="uj">통계·수치</span></div>
+        <div class="univ-word"><span class="uw">over the period of</span><span class="uj">~의 기간에 걸쳐</span></div>
+        <div class="univ-word"><span class="uw">between X and Y</span><span class="uj">X와 Y 사이에</span></div>
+        <div class="univ-word"><span class="uw">from X to Y</span><span class="uj">X부터 Y까지</span></div>
+        <div class="univ-word"><span class="uw">in [year]</span><span class="uj">[연도]에</span></div>
+      </div>
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">🔭 Overview(개요)를 쓰는 표현</div>
+        <div class="univ-word"><span class="uw">Overall, ...</span><span class="uj">전체적으로</span></div>
+        <div class="univ-word"><span class="uw">In general, ...</span><span class="uj">일반적으로</span></div>
+        <div class="univ-word"><span class="uw">On the whole, ...</span><span class="uj">대체로</span></div>
+        <div class="univ-word"><span class="uw">It is clear that ...</span><span class="uj">~임이 분명하다</span></div>
+        <div class="univ-word"><span class="uw">The most notable feature is ...</span><span class="uj">가장 주목할 점은</span></div>
+        <div class="univ-word"><span class="uw">What stands out is ...</span><span class="uj">눈에 띄는 것은</span></div>
+        <div class="univ-word"><span class="uw">The most striking trend is ...</span><span class="uj">가장 두드러진 경향은</span></div>
+        <div class="univ-word"><span class="uw">A key observation is ...</span><span class="uj">중요한 관찰 포인트는</span></div>
+      </div>
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">🔢 수치를 나타내는 표현 (approximation)</div>
+        <div class="univ-word"><span class="uw">approximately / roughly</span><span class="uj">대략</span></div>
+        <div class="univ-word"><span class="uw">around / about / nearly</span><span class="uj">약·거의</span></div>
+        <div class="univ-word"><span class="uw">just over / just under</span><span class="uj">약간 초과·약간 미만</span></div>
+        <div class="univ-word"><span class="uw">almost / close to</span><span class="uj">거의·~에 가깝게</span></div>
+        <div class="univ-word"><span class="uw">exactly / precisely</span><span class="uj">정확히</span></div>
+        <div class="univ-word"><span class="uw">at least / no more than</span><span class="uj">최소한·많아야</span></div>
+        <div class="univ-word"><span class="uw">between X and Y</span><span class="uj">X와 Y 사이에서</span></div>
+        <div class="univ-word"><span class="uw">as many/much as</span><span class="uj">~나 되는</span></div>
+      </div>
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">🔗 논리적 접속사 (Cohesion)</div>
+        <div class="univ-word"><span class="uw">In contrast, / By contrast,</span><span class="uj">대조적으로</span></div>
+        <div class="univ-word"><span class="uw">Meanwhile, / At the same time,</span><span class="uj">한편·동시에</span></div>
+        <div class="univ-word"><span class="uw">Similarly, / Likewise,</span><span class="uj">마찬가지로</span></div>
+        <div class="univ-word"><span class="uw">However, / Nevertheless,</span><span class="uj">그러나</span></div>
+        <div class="univ-word"><span class="uw">Furthermore, / Moreover,</span><span class="uj">게다가</span></div>
+        <div class="univ-word"><span class="uw">As a result, / Consequently,</span><span class="uj">그 결과</span></div>
+        <div class="univ-word"><span class="uw">In addition, / Additionally,</span><span class="uj">또한</span></div>
+        <div class="univ-word"><span class="uw">Notably, / Interestingly,</span><span class="uj">주목할 만하게도</span></div>
+      </div>
+
+      <div class="univ-cat">
+        <div class="univ-cat-title">📅 시간을 나타내는 표현</div>
+        <div class="univ-word"><span class="uw">over the period / throughout</span><span class="uj">기간 전반에 걸쳐</span></div>
+        <div class="univ-word"><span class="uw">during this time</span><span class="uj">이 기간 동안</span></div>
+        <div class="univ-word"><span class="uw">by [year]</span><span class="uj">[연도]까지</span></div>
+        <div class="univ-word"><span class="uw">from [year] onwards</span><span class="uj">[연도] 이후</span></div>
+        <div class="univ-word"><span class="uw">in the early/late [decade]s</span><span class="uj">~년대 초반/후반에</span></div>
+        <div class="univ-word"><span class="uw">at the beginning/end of</span><span class="uj">~의 시작/끝에</span></div>
+        <div class="univ-word"><span class="uw">over the following X years</span><span class="uj">그 후 X년간에 걸쳐</span></div>
+        <div class="univ-word"><span class="uw">in the final year</span><span class="uj">마지막 해에</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SENTENCE PATTERNS -->
+<section class="section" id="patterns">
+  <div class="section-label" style="color:var(--ink3)">Sentence Patterns</div>
+  <div class="section-title">활용할 수 있는 문장 패턴</div>
+  <div class="section-desc">빈칸에 수치·단어를 넣기만 하면 완성되는 만능 템플릿 모음</div>
+
+  <div class="two-col">
+
+    <div>
+      <div class="pattern-block">
+        <div class="pattern-title">📈 Introduction (도입부)</div>
+        <div class="pattern-item">
+          <div class="template">The <span class="fill">[chart/graph/table/diagram]</span> illustrates <span class="fill">[무엇을 나타내는지]</span> <span class="fill">[장소·그룹]</span> between <span class="fill">[연도]</span> and <span class="fill">[연도]</span>.</div>
+          <div class="example">The bar chart illustrates the percentage of internet users in five countries between 2000 and 2020.</div>
+          <div class="tr">막대 그래프는 2000년부터 2020년 사이 5개국의 인터넷 이용자 비율을 나타낸다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">The diagram shows the <span class="fill">[process/stages/steps]</span> involved in <span class="fill">[~하는 것]</span>.</div>
+          <div class="example">The diagram shows the stages involved in recycling plastic bottles.</div>
+          <div class="tr">이 다이어그램은 플라스틱 병 재활용의 단계를 나타낸다.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-title">🔭 Overview (필수·2문장으로)</div>
+        <div class="pattern-item">
+          <div class="template">Overall, <span class="fill">[X]</span> experienced the <span class="fill">[greatest/most significant]</span> <span class="fill">[increase/decline]</span>, while <span class="fill">[Y]</span> remained relatively stable.</div>
+          <div class="example">Overall, the UK experienced the most significant increase, while Japan remained relatively stable.</div>
+          <div class="tr">전체적으로 영국이 가장 두드러진 증가를 경험한 반면, 일본은 비교적 안정적이었다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">It is clear that <span class="fill">[큰 경향]</span>, whereas <span class="fill">[대조적인 것]</span>.</div>
+          <div class="example">It is clear that car usage grew considerably, whereas cycling declined throughout the period.</div>
+          <div class="tr">자동차 이용이 상당히 증가한 반면, 자전거 이용은 기간 전반에 걸쳐 감소했음이 분명하다.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-title">📊 수치와 변화를 서술하기</div>
+        <div class="pattern-item">
+          <div class="template"><span class="fill">[X]</span> rose <span class="fill">[sharply/gradually/steadily]</span> from <span class="fill">[수치A]</span> to <span class="fill">[수치B]</span> <span class="fill">[기간]</span>.</div>
+          <div class="example">The number of users rose sharply from 12 million to 45 million between 2005 and 2015.</div>
+          <div class="tr">이용자 수는 2005년부터 2015년 사이에 1200만 명에서 4500만 명으로 급격히 증가했다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template"><span class="fill">[X]</span> peaked at <span class="fill">[최고치]</span> in <span class="fill">[연도]</span>, before <span class="fill">[declining/levelling off]</span>.</div>
+          <div class="example">Sales peaked at $3.2 billion in 2012, before declining gradually thereafter.</div>
+          <div class="tr">매출은 2012년에 32억 달러로 정점을 찍은 후 이후 서서히 감소했다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">Despite <span class="fill">[일시적인 변화]</span>, <span class="fill">[X]</span> <span class="fill">[전체적인 경향]</span> over the period.</div>
+          <div class="example">Despite a brief dip in 2008, production continued to grow over the period.</div>
+          <div class="tr">2008년에 잠시 하락했음에도 불구하고, 생산량은 기간 동안 계속 증가했다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pattern-block">
+        <div class="pattern-title">🥧 비율을 서술하기 (Pie Chart 특화)</div>
+        <div class="pattern-item">
+          <div class="template"><span class="fill">[X]</span> accounted for the largest share at <span class="fill">[%]</span>, <span class="fill">[comparing/followed by]</span> <span class="fill">[Y]</span> at <span class="fill">[%]</span>.</div>
+          <div class="example">Transport accounted for the largest share at 35%, followed by housing at 25%.</div>
+          <div class="tr">교통비가 35%로 가장 큰 비율을 차지했으며, 다음으로 주거비가 25%였다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">Together, <span class="fill">[X]</span> and <span class="fill">[Y]</span> made up <span class="fill">[합계%]</span> of the total.</div>
+          <div class="example">Together, food and healthcare made up nearly half of total expenditure.</div>
+          <div class="tr">식비와 의료비를 합하면 총 지출의 거의 절반을 차지했다.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-title">🗺️ 지도·변화를 서술하기</div>
+        <div class="pattern-item">
+          <div class="template">The <span class="fill">[건물/시설]</span> to the <span class="fill">[방향]</span> was <span class="fill">[demolished/replaced/extended]</span> and <span class="fill">[변화 내용]</span>.</div>
+          <div class="example">The farmland to the north was cleared and replaced by a residential area.</div>
+          <div class="tr">북쪽의 농지가 개간되어 주거 지역으로 교체되었다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">While <span class="fill">[변한 것]</span> underwent significant changes, <span class="fill">[변하지 않은 것]</span> remained unchanged.</div>
+          <div class="example">While the industrial zone underwent significant changes, the river to the south remained unchanged.</div>
+          <div class="tr">공업 지대가 큰 변화를 겪은 반면, 남쪽의 강은 변하지 않았다.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-title">🔄 비교를 서술하기</div>
+        <div class="pattern-item">
+          <div class="template"><span class="fill">[X]</span>'s figure was <span class="fill">[almost/roughly/exactly]</span> <span class="fill">[double/triple/half]</span> that of <span class="fill">[Y]</span>.</div>
+          <div class="example">The UK's figure was almost double that of Japan in the same year.</div>
+          <div class="tr">같은 해 영국의 수치는 일본의 거의 2배였다.</div>
+        </div>
+        <div class="pattern-item">
+          <div class="template">The figures for <span class="fill">[X]</span> and <span class="fill">[Y]</span> were broadly similar, both standing at around <span class="fill">[수치]</span>.</div>
+          <div class="example">The figures for Canada and Australia were broadly similar, both standing at around 60%.</div>
+          <div class="tr">캐나다와 호주의 수치는 대체로 비슷하여, 둘 다 약 60% 수준이었다.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <a href="#top" class="back-top">↑ 맨 위로 돌아가기</a>
+  <p>IELTS Academic Writing Task 1 — Graph Vocabulary Reference</p>
+  <p style="margin-top:6px;font-size:11px">7 graph types · 200+ vocabulary items · 50+ sentence patterns</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.04 });
+
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(l => {
+    const active = l.getAttribute('href') === '#' + cur;
+    l.style.color = active ? '#c8b878' : '';
+    l.style.borderBottomColor = active ? '#c8b878' : 'transparent';
+  });
+});
+</script>
+</body>
+</html>
